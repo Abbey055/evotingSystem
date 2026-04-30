@@ -4,13 +4,10 @@ Faculty e-voting client with serverless API routes built with React.
 
 ## Live access
 
-- Student portal: `/`
-- Admin portal: `/admin`
+- Student portal: [Open student portal](https://faculty-voting-system-musumbaabeljr055s-projects.vercel.app/)
+- Admin portal: [Open admin portal](https://faculty-voting-system-musumbaabeljr055s-projects.vercel.app/admin)
 
-For any production deployment, the public links are:
-
-- `https://your-production-domain/`
-- `https://your-production-domain/admin`
+Note: as of April 30, 2026, this Vercel deployment responds with `401 Unauthorized`, so the links are correct but currently protected by deployment access settings.
 
 The public repository intentionally excludes local database files, private voter-register imports, local Vercel files, and local environment files.
 

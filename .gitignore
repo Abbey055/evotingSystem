@@ -1,0 +1,16 @@
+.vercel/
+node_modules/
+client/node_modules/
+client/build/
+client/*.log
+/images/
+supabase/.temp/
+studentregister/
+supabase_complete_setup.sql
+supabase_import_student_register.sql
+.env
+.env.*
+client/.env
+client/.env.*
+!.env.example
+!client/.env.example

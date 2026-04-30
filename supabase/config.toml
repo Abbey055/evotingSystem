@@ -1,0 +1,4 @@
+project_id = "mgdmibcgzgxbdepuzoxd"
+
+[functions.send-voucher]
+verify_jwt = false

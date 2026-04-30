@@ -12,7 +12,6 @@ import {
 } from './security';
 import { sanitizeStudentErrorMessage } from './errors';
 
-const fallbackSupabaseAnonKey = 'sb_publishable_OfYujI6SpNBKp634lasJ3g_dpzJRF5C';
 const RUNTIME_URL_KEY = 'faculty-voting-supabase-url';
 const RUNTIME_ANON_KEY = 'faculty-voting-supabase-anon-key';
 const votingApiBaseUrl = (process.env.REACT_APP_VOTING_API_BASE_URL || '').replace(/\/+$/g, '');
@@ -24,7 +23,7 @@ if (typeof window !== 'undefined') {
 }
 
 const supabaseUrl = process.env.REACT_APP_SUPABASE_URL || '';
-const supabaseAnonKey = process.env.REACT_APP_SUPABASE_ANON_KEY || fallbackSupabaseAnonKey;
+const supabaseAnonKey = process.env.REACT_APP_SUPABASE_ANON_KEY || '';
 
 export const hasSupabaseConfig = Boolean(supabaseUrl && supabaseAnonKey);
 
@@ -212,7 +211,7 @@ export const saveRuntimeSupabaseConfig = () => {
 
 export const getRuntimeSupabaseConfig = () => ({
   url: supabaseUrl || '',
-  anonKey: supabaseAnonKey || fallbackSupabaseAnonKey,
+  anonKey: supabaseAnonKey || '',
 });
 
 export const findStudent = async ({ email, regNumber }) => {

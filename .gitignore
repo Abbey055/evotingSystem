@@ -5,6 +5,8 @@ client/build/
 client/*.log
 /images/
 supabase/.temp/
+supabase/
+supabase_*.sql
 studentregister/
 supabase_complete_setup.sql
 supabase_import_student_register.sql

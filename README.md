@@ -1,14 +1,18 @@
 # Faculty Voting System
 
-Supabase-backed faculty e-voting client built with React.
+Faculty e-voting client with serverless API routes built with React.
 
-## Supabase setup
+## Live access
 
-Run `supabase_complete_setup.template.sql` in the Supabase SQL Editor to create the voting tables, seed the full MESA ballot, configure RLS policies, and install the helper functions and ballot-finalization trigger.
+- Student portal: `/`
+- Admin portal: `/admin`
 
-For the voter register, use `supabase_import_student_register.template.sql` as a private template and replace the placeholder block with rows generated from your own secure register export before running it.
+For any production deployment, the public links are:
 
-The public repository intentionally excludes the real student register, private import SQL, local Vercel files, and local environment files. Keep those only in ignored local paths such as `studentregister/`, `.vercel/`, `supabase_complete_setup.sql`, and `supabase_import_student_register.sql`.
+- `https://your-production-domain/`
+- `https://your-production-domain/admin`
+
+The public repository intentionally excludes local database files, private voter-register imports, local Vercel files, and local environment files.
 
 ## Student flow
 
@@ -60,14 +64,6 @@ Note:
 - `npm start` is enough for the ballot UI and public data reads.
 - The secure voucher send / verify / submit flow now depends on the repository-level `/api` routes. To test that full flow locally, use `vercel dev` from the repo root or test against a deployed environment that has the server env vars below.
 
-## Supabase tables expected by the client
-
-- `students(email, reg_number, student_number, full_name, college, school, course, campus, has_voted, faculty)`
-- `positions(id, name, display_order)`
-- `candidates(id, name, bio, image_url, position_id)`
-- `vouchers(id, email, voucher_code, is_used)`
-- `votes(student_email, candidate_id, position_id, voted_at)`
-
 ## Vercel deployment
 
 This repo now includes a root [`vercel.json`](./vercel.json) so Vercel can build the React app from `client` without changing the project root directory.
@@ -80,6 +76,8 @@ This repo now includes a root [`vercel.json`](./vercel.json) so Vercel can build
 
 Notes:
 
+- The live student portal is the site root `/`.
+- The live admin portal is `/admin`.
 - Direct visits to `/admin` are rewritten to the React app entry file, so the admin login route still works after deployment.
 - The production build output is served from `client/build`.
 - If you update the environment variables later, redeploy the project so the frontend rebuild picks them up.
@@ -124,23 +122,13 @@ Notes:
 - The voucher is no longer supposed to be revealed by the client. In normal production use, students must retrieve it from their email inbox.
 - The current admin dashboard still reads `students` and `votes` through the anon client. That remains functional, but the sensitive write paths have been moved server-side.
 
-## Database hardening
-
-For fresh installs, [`supabase_complete_setup.template.sql`](./supabase_complete_setup.template.sql) removes public writes to `students`, `vouchers`, and `votes`.
-
-For existing deployments, run:
-
-- [`supabase_update_voucher_workflow.sql`](./supabase_update_voucher_workflow.sql) if you still need the latest voucher helper functions
-- [`supabase_lock_down_voting_access.sql`](./supabase_lock_down_voting_access.sql) to remove public voucher access and public ballot submission
-- [`supabase_reset_testing_state.sql`](./supabase_reset_testing_state.sql) right before go-live if you need to clear QA/test votes, vouchers, session locks, voted flags, and the standalone test voter
-
 ## Security notes
 
 - The legacy browser-only admin login has been disabled because client-side credentials are not secure.
 - Voucher requests and voucher verification now include browser-side throttling to slow repeated abuse attempts.
 - The session stored in `sessionStorage` no longer persists the current voucher code across refreshes.
 - Voucher verification now creates a short-lived signed server session before ballot submission.
-- Public anon writes to `students`, `vouchers`, and `votes` are no longer required for the main voter flow.
+- Private backend configuration is kept outside the public repository.
 
 ## Admin access
 
